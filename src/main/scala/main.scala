@@ -26,7 +26,7 @@ object AppOp {
 
   // note that io should be not only idempotent as all ops are, but also it can be called after a later stage
   // (if the previous run has failed on it)
-  final case class LiftIdempotent[F[_], A](io: IO[A]) extends AppOp[A]
+  final case class LiftIdempotent[A](io: IO[A]) extends AppOp[A]
 }
 
 def program(requestId: RequestId): Free[AppOp, Int] =
